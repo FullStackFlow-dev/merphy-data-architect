@@ -5,6 +5,7 @@ import dwiWeather from "../assets/dwi-weather-intelligence.jpg";
 import dwiCold from "../assets/dwi-cold-weather.jpg";
 import dwiEtl from "../assets/dwi-etl-pipeline.jpg";
 import dwiAnalytics from "../assets/dwi-analytics.jpg";
+import artenovaArchitecture from "../assets/architecture-artenova.png";
 
 export type ProjectDomain = "Data Engineering" | "Database Engineering" | "BI" | "Backend" | "Full Stack";
 
