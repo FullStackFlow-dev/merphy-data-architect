@@ -37,7 +37,11 @@ self.onmessage = async (event: MessageEvent<{ editorId: string; code: string; st
     python.setStdin({ stdin: () => inputs.shift() ?? null });
     // All Python modes support the same scientific packages and uploaded spreadsheets.
     self.postMessage({ status: "Chargement des bibliothèques…" });
-    await python.loadPackage(["pandas", "numpy", "matplotlib", "openpyxl"]);
+    await python.loadPackage(["pandas", "numpy", "matplotlib"]);
+    if (files.some((file) => /\.xlsx$/i.test(file.name)) || /\b(openpyxl|read_excel)\b/.test(code)) {
+      await python.loadPackage(["micropip"]);
+      await python.runPythonAsync("import micropip\nawait micropip.install('openpyxl')");
+    }
     for (const file of files) python.FS.writeFile(file.name.replace(/[/\\]/g, "_"), file.bytes);
     await python.runPythonAsync("import matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nplt.close('all')");
     const value = await python.runPythonAsync(code);

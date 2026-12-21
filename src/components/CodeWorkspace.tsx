@@ -51,7 +51,7 @@ export function CodeWorkspace() {
       if (hash) {
         const shared = decodeWorkspace(hash);
         if (!codeEditors.some((e) => e.id === shared.editorId)) throw new Error();
-        setEditorId(shared.editorId); setCode(shared.code); setName(shared.name); setRows(shared.rows);
+        setEditorId(shared.editorId); setCode(shared.code); setName(shared.name); setRows(shared.rows.length ? shared.rows : initialRows);
         setMessage("Document partagé chargé.");
       }
     } catch { setMessage("La sauvegarde ou le lien partagé est invalide."); }
@@ -86,7 +86,7 @@ export function CodeWorkspace() {
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a"); link.href = url;
       link.download = name.replace(/\.[^.]+$/, "") + `.${editor?.extension ?? "txt"}`;
-      link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+      document.body.appendChild(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 30000);
       setMessage("Fichier téléchargé.");
     } catch { setMessage("Le téléchargement a échoué."); }
   }
@@ -95,9 +95,10 @@ export function CodeWorkspace() {
     const url = new URL(window.location.href);
     url.hash = new URLSearchParams({ workspace: encodeWorkspace({ editorId, code, name, rows: editorId === "excel" ? rows : [] }) }).toString();
     try {
-      if (navigator.share) await navigator.share({ title: name, url: url.toString() });
+      const nativeShare = typeof navigator.share === "function";
+      if (nativeShare) await navigator.share({ title: name, url: url.toString() });
       else await navigator.clipboard.writeText(url.toString());
-      setMessage(navigator.share ? "Document partagé." : "Lien de partage copié.");
+      setMessage(nativeShare ? "Document partagé." : "Lien de partage copié.");
     } catch (error) {
       if (error instanceof Error && error.name === "AbortError") return;
       setMessage("Partage indisponible. Téléchargez le document pour le transmettre.");
@@ -162,6 +163,7 @@ export function CodeWorkspace() {
     {output && <pre aria-label="Résultat d’exécution" aria-live="polite" className="max-h-80 overflow-auto whitespace-pre-wrap break-words border-t border-border bg-muted/30 p-4 font-mono text-sm">{output}</pre>}
     {images.map((image, i) => <img key={i} src={`data:image/png;base64,${image}`} alt={`Graphique ${i + 1}`} className="max-h-96 w-full object-contain" />)}
     {message && <p role="status" className="border-t border-border px-4 py-2 text-sm text-muted-foreground">{message}</p>}
+    <p className="border-t border-border px-4 py-2 text-xs text-muted-foreground">Sauvegardes et historique sur cet appareil. Le partage inclut le document, pas les fichiers chargés. Excel : valeurs des cellules uniquement, sans calcul de formules ni conservation de mise en forme.</p>
     <div className="border-t border-border bg-muted/30 px-4 py-2 text-right text-xs text-muted-foreground">Propulsé par <span className="font-semibold text-primary">Merphy Mademba</span></div>
     <Dialog open={historyOpen} onOpenChange={setHistoryOpen}><DialogContent className="max-h-[80vh] overflow-auto"><DialogHeader><DialogTitle>Historique</DialogTitle><DialogDescription>Versions enregistrées sur cet appareil. Les fichiers chargés doivent être chargés à nouveau.</DialogDescription></DialogHeader>
       {history.length === 0 ? <p className="text-sm text-muted-foreground">Aucune version enregistrée.</p> : history.map((entry) => <div key={entry.id} className="flex items-center justify-between gap-2 border-b border-border py-3"><div className="min-w-0"><p className="truncate text-sm font-medium">{entry.name}</p><p className="text-xs text-muted-foreground">{new Date(entry.savedAt).toLocaleString("fr-FR")}</p></div><Button size="sm" variant="outline" onClick={() => { drafts.current[editorId] = { code, name }; setEditorId(entry.editorId); setCode(entry.code); setName(entry.name); setRows(entry.rows); setOutput(""); setImages([]); setHistoryOpen(false); setMessage("Version restaurée."); }}>Restaurer</Button><Button variant="ghost" size="icon" title="Supprimer la version" aria-label={`Supprimer ${entry.name}`} onClick={() => { const next = history.filter((e) => e.id !== entry.id); try { localStorage.setItem(STORAGE, JSON.stringify(next)); setHistory(next); } catch { setMessage("Suppression impossible."); } }}><Trash2 /></Button></div>)}
