@@ -2,10 +2,10 @@ import { describe, expect, it } from "vitest";
 import { getProject, getProjectLinks, projects } from "./projects";
 
 describe("Pending project destinations", () => {
-  it("uses the official DWI GitHub repository and keeps deployment pending", () => {
+  it("uses the official DWI GitHub repository and its listed deployment", () => {
     const project = getProject("dakar-weather-intelligence");
     if (!project) throw new Error("DWI project missing");
-    expect(getProjectLinks(project)).toEqual({ github: "https://github.com/FullStackFlow-dev/Dakar-Weather-Intelligence_-DWI-", demo: undefined });
+    expect(getProjectLinks(project)).toEqual({ github: "https://github.com/FullStackFlow-dev/Dakar-Weather-Intelligence_-DWI-", demo: "https://dakar-weather-intelligence.vercel.app" });
   });
   it("uses supplied official URLs without substituting destinations", () => {
     const project = getProject("mobilite-urbaine-senegal");
@@ -14,6 +14,19 @@ describe("Pending project destinations", () => {
   });
 });
 describe("Projects added to the portfolio", () => {
+  it.each([
+    ["forgebox-database-studio", "ForgeBox-database-studio", "https://forgebox-database-studio.vercel.app"],
+    ["nexusdev-blog-tech", "NexusDev-Blog-Tech", "https://nexus-dev-blog-tech.vercel.app/"],
+    ["artenova-design-prod", "Artenova-Design-Prod", "https://artenova-design-prod.vercel.app"],
+    ["awsd-humanitarian-incident-intelligence", "AWSD-Humanitarian-Incident-Intelligence", undefined],
+    ["ai-usage-impact-intelligence", "AI-Usage-and-Impact-Intelligence-Platform-V1", undefined],
+    ["global-api-intelligence-platform", "Global-API-Intelligence-Platform", undefined],
+  ])("keeps exact repository and available demo for %s", (slug, repository, demo) => {
+    const project = getProject(slug!);
+    if (!project) throw new Error(`Project missing: ${slug}`);
+    expect(getProjectLinks(project)).toEqual({ github: `https://github.com/FullStackFlow-dev/${repository}`, demo });
+    expect(projects.filter((item) => item.slug === slug)).toHaveLength(1);
+  });
   it.each([
     ["wal-transit-engine", "https://github.com/FullStackFlow-dev/WAL-Transit-Engine-West-Africa-Logistics-Transit-Engine-"],
     ["artenova-shop", "https://github.com/FullStackFlow-dev/Projet-Site-E-commerce-ArteNova-Shop"],

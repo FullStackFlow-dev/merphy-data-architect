@@ -8,6 +8,12 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 const projectSlugs = [
   "dakar-weather-intelligence",
+  "forgebox-database-studio",
+  "nexusdev-blog-tech",
+  "artenova-design-prod",
+  "awsd-humanitarian-incident-intelligence",
+  "ai-usage-impact-intelligence",
+  "global-api-intelligence-platform",
   "mobilite-urbaine-senegal",
   "plateforme-api-python",
   "pipeline-data-etl",

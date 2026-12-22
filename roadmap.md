@@ -1,4 +1,7 @@
 # Mise à jour du portfolio
+- [x] Ajouter les six nouveaux dépôts accessibles, sans doublon DWI, et les liens de démo officiels disponibles.
+- [ ] Vérifier les nouvelles fiches et les liens dans l’aperçu sur feature/portfolio-refonte.
+- [ ] Ajouter artenova-shop et fit-data-platform si leurs adresses deviennent accessibles — les URLs demandées renvoient 404 ; conserver ArtéNova Shop déjà présent.
 - [ ] Enrichir l’éditeur unique avec Pandas, NumPy, Excel, DAX, partage, sauvegardes, historique et fichiers locaux ; vérifier les actions.
 - [ ] Ajouter les choix Python, Matplotlib et SQL dans le même éditeur que PostgreSQL et vérifier le changement de langage.
 - [x] Ajouter Dakar Weather Intelligence (DWI), ses quatre modules et les captures fournies ; vérifier accueil, liste et fiche.
