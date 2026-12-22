@@ -28,6 +28,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_id?: string
           content?: string
@@ -63,6 +64,7 @@ export type Database = {
           status: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           key: string
           message: string
@@ -83,6 +85,7 @@ export type Database = {
           role: Database["public"]["Enums"]["blog_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["blog_role"]
@@ -100,7 +103,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      is_blog_author: { Args: never; Returns: boolean }
+      is_blog_author: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {
       blog_role: "author"
