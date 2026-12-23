@@ -279,7 +279,7 @@ function SkillMark({ name }: { name: string }) {
     GCP: SiGooglecloud,
   };
   const Logo = logos[name];
-  if (Logo) return <Logo aria-hidden="true" className={`h-7 w-7 ${color}`} />;
+  if (Logo) return <Logo aria-hidden={true} className={`h-7 w-7 ${color}`} />;
 
   const brandedNames = new Set([
     "Python", "PostgreSQL", "Spark", "Docker", "Airflow", "dbt", "SQL", "Snowflake",

@@ -197,9 +197,13 @@ export function CodeWorkspace() {
     const url = new URL(window.location.href);
     url.hash = new URLSearchParams({ workspace: encodeWorkspace({ editorId, code, name, rows: editorId === "excel" ? rows : [] }) }).toString();
     try {
-      if (navigator.share) await navigator.share({ title: name, url: url.toString() });
-      else await navigator.clipboard.writeText(url.toString());
-      setMessage(navigator.share ? "Document partagé." : "Lien de partage copié.");
+      if (typeof navigator.share === "function") {
+        await navigator.share({ title: name, url: url.toString() });
+        setMessage("Document partagé.");
+      } else {
+        await navigator.clipboard.writeText(url.toString());
+        setMessage("Lien de partage copié.");
+      }
     } catch (error) {
       if (error instanceof Error && error.name === "AbortError") return;
       setMessage("Partage indisponible. Téléchargez le document pour le transmettre.");
