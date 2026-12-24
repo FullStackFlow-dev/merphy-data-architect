@@ -6,6 +6,9 @@ import dwiCold from "../assets/dwi-cold-weather.jpg";
 import dwiEtl from "../assets/dwi-etl-pipeline.jpg";
 import dwiAnalytics from "../assets/dwi-analytics.jpg";
 import artenovaArchitecture from "../assets/architecture-artenova.png";
+import forgeboxDashboard from "../assets/forgebox-dashboard.jpg.asset.json";
+import nexusdevHome from "../assets/nexusdev-preview.jpg.asset.json";
+import artenovaStudio from "../assets/artenova-studio.png.asset.json";
 
 export type ProjectDomain = "Data Engineering" | "Database Engineering" | "BI" | "Backend" | "Full Stack";
 
@@ -68,8 +71,8 @@ export const projects: Project[] = [
     year: "2026",
     githubUrl: "https://github.com/FullStackFlow-dev/ForgeBox-database-studio",
     demoUrl: "https://forgebox-database-studio.vercel.app",
-    previewImage: engineeringPreview,
-    previewIsIllustration: true,
+    previewImage: forgeboxDashboard.url,
+    previewIsIllustration: false,
     content: "ForgeBox Database Studio est une plateforme d’ingénierie de données et de bases de données en entreprise. La présentation du dépôt couvre la modélisation des données, l’ETL, la gouvernance, l’assistance par IA et les opérations multi-cloud. Le projet est conçu en Afrique pour les entreprises africaines et internationales.",
   },
   {
@@ -82,8 +85,8 @@ export const projects: Project[] = [
     year: "2025",
     githubUrl: "https://github.com/FullStackFlow-dev/NexusDev-Blog-Tech",
     demoUrl: "https://nexus-dev-blog-tech.vercel.app/",
-    previewImage: pythonPreview,
-    previewIsIllustration: true,
+    previewImage: nexusdevHome.url,
+    previewIsIllustration: false,
     content: "NexusDev Blog Tech est un projet de blog et portfolio du parcours Développeur Full Stack. La présentation du dépôt met l’accent sur les fondamentaux du Web : manipulation du DOM, CSS moderne avec Grid et Flexbox, accessibilité et adaptation aux différents écrans.",
   },
   {
@@ -96,8 +99,8 @@ export const projects: Project[] = [
     year: "2026",
     githubUrl: "https://github.com/FullStackFlow-dev/Artenova-Design-Prod",
     demoUrl: "https://artenova-design-prod.vercel.app",
-    previewImage: analyticsPreview,
-    previewIsIllustration: true,
+    previewImage: artenovaStudio.url,
+    previewIsIllustration: false,
     content: "ArtéNova Design Prod est un studio de branding génératif. Selon la présentation officielle du dépôt, il permet de concevoir des identités visuelles à partir d’un nom, d’un site web, d’une image ou d’un prompt : logos, typographies, palettes HEX/RGB, mockups et Brand Kit.",
   },
   {

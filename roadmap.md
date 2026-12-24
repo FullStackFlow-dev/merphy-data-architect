@@ -1,4 +1,6 @@
 # Mise à jour du portfolio
+- [x] Associer les aperçus officiels de ForgeBox, NexusDev et ArtéNova Design aux cartes et fiches.
+- [ ] Remplacer les illustrations AHII, AI Usage et Global API — en attente des captures de Merphy ou du choix d’illustrations dédiées.
 - [x] Ajouter les six nouveaux dépôts accessibles, sans doublon DWI, et les liens de démo officiels disponibles.
 - [x] Vérifier les nouvelles fiches et les liens dans l’aperçu sur feature/portfolio-refonte.
 - [ ] Ajouter artenova-shop et fit-data-platform si leurs adresses deviennent accessibles — les URLs demandées renvoient 404 ; conserver ArtéNova Shop déjà présent.
